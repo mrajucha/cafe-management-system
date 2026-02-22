@@ -1,4 +1,29 @@
 {% extends "base.html" %}
+{% block page_class %}page-dashboard{% endblock %}
 {% block content %}
-<h2>Welcome to Cafe Management System</h2>
+<div class="dashboard-grid">
+	<div class="dashboard-welcome card card--gold">
+		<h2>Welcome to Namu's Cafe</h2>
+		<p>Use the navigation to manage Menu, Orders and Customers.</p>
+		<p class="muted">We serve freshly brewed coffee and homemade snacks — manage the menu to keep things up-to-date.</p>
+	</div>
+
+	<div class="dashboard-contacts card card--teal">
+		<h3>Contact & Info</h3>
+		<p><strong>Address:</strong> 42 Aroma Lane, Thane</p>
+		<p><strong>Phone:</strong> +91 9876543210</p>
+		<p><strong>Email:</strong> namuscafe@gmail.com</p>
+		<p><strong>Opening Hours:</strong> Mon-Sun 8:00 AM - 8:00 PM</p>
+	</div>
+
+	<div class="dashboard-stats card card--green">
+		<h3>Quick Stats</h3>
+		<ul>
+			<li>Menu items: {{ menu_count }}</li>
+			<li>Customers: {{ customer_count }}</li>
+			<li>Orders: {{ order_count }}</li>
+		</ul>
+	</div>
+</div>
+
 {% endblock %}

@@ -45,7 +45,10 @@ def login():
 @app.route('/dashboard')
 @login_required
 def dashboard():
-    return render_template('dashboard.html')
+    menu_count = MenuItem.query.count()
+    customer_count = Customer.query.count()
+    order_count = Order.query.count()
+    return render_template('dashboard.html', menu_count=menu_count, customer_count=customer_count, order_count=order_count)
 
 
 # MENU CRUD

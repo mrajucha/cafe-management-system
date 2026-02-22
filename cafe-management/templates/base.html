@@ -1,18 +1,37 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cafe Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <nav>
-        <a href="/dashboard">Dashboard</a>
-        <a href="/menu">Menu</a>
-        <a href="/customers">Customers</a>
-        <a href="/orders">Orders</a>
-        <a href="/logout">Logout</a>
-    </nav>
-    <hr>
-    {% block content %}{% endblock %}
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo" class="logo">
+                <span class="brand-title">NAMU'S CAFE</span>
+            </div>
+            <nav class="main-nav">
+                <a href="/dashboard">Dashboard</a>
+                <a href="/menu">Menu</a>
+                <a href="/customers">Customers</a>
+                <a href="/orders">Orders</a>
+                <a href="/logout">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container {% block page_class %}{% endblock %}">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">&copy; {{ "now"|safe }} Cafe Management</div>
+    </footer>
+    <img src="{{ url_for('static', filename='images/decor-coffee.svg') }}" class="decor decor-coffee" alt="">
+    <img src="{{ url_for('static', filename='images/decor-croissant.svg') }}" class="decor decor-croissant" alt="">
+    <img src="{{ url_for('static', filename='images/decor-beans.svg') }}" class="decor decor-beans" alt="">
 </body>
 </html>
