@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Create Order</h2>
+
+<form method="POST">
+    <label>Customer:</label><br>
+    <select name="customer_id" required>
+        {% for c in customers %}
+        <option value="{{ c.id }}">{{ c.name }} ({{ c.email }})</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <label>Items:</label><br>
+    {% for m in menu_items %}
+    <input type="checkbox" name="items" value="{{ m.id }}"> {{ m.name }} - {{ m.price }}<br>
+    {% endfor %}
+    <br>
+
+    <button type="submit">Create Order</button>
+</form>
+
+{% endblock %}

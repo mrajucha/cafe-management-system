@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Edit Order #{{ order.id }}</h2>
+
+<form method="POST">
+    <label>Status:</label><br>
+    <select name="status">
+        <option value="Pending" {% if order.status=='Pending' %}selected{% endif %}>Pending</option>
+        <option value="Completed" {% if order.status=='Completed' %}selected{% endif %}>Completed</option>
+        <option value="Cancelled" {% if order.status=='Cancelled' %}selected{% endif %}>Cancelled</option>
+    </select>
+    <br><br>
+    <button type="submit">Update Order</button>
+</form>
+
+{% endblock %}

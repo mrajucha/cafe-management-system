@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Menu Item</h2>
+<form method="POST">
+	<label>Name:</label><br>
+	<input name="name" placeholder="Name" value="{{ item.name if item else '' }}" required><br><br>
+
+	<label>Category:</label><br>
+	<input name="category" placeholder="Category" value="{{ item.category if item else '' }}" required><br><br>
+
+	<label>Price:</label><br>
+	<input name="price" placeholder="Price" value="{{ item.price if item else '' }}" required><br><br>
+
+	<label>Available:</label>
+	<input type="checkbox" name="available" {% if item and item.available %}checked{% endif %}><br><br>
+
+	<button type="submit">{% if item %}Update{% else %}Add{% endif %}</button>
+</form>
+{% endblock %}
