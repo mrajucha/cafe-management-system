@@ -26,6 +26,14 @@ body{
 
 .site-footer{padding:18px 0;text-align:center;color:var(--muted);font-size:14px}
 
+/* flash messages */
+.flash-container{margin-bottom:16px}
+.flash{padding:10px 14px;border-radius:8px;margin-bottom:8px}
+.flash.success{background:#d1fae5;color:#065f46}
+.flash.danger{background:#fee2e2;color:#991b1b}
+.flash.warning{background:#fef3c7;color:#92400e}
+.flash.info{background:#dbeafe;color:#1e3a8a}
+
 /* Auth card */
 .auth-card{display:flex;align-items:center;gap:30px;background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06);margin:40px auto;max-width:900px;position:relative;z-index:3}
 .auth-card .hero img{width:240px;height:auto}

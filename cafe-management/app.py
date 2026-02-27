@@ -23,22 +23,54 @@ def load_user(user_id):
 def create_tables():
     with app.app_context():
         db.create_all()
-        if not Admin.query.first():
-            admin = Admin(username="admin")
-            admin.set_password("admin")
-            db.session.add(admin)
-            db.session.commit()
+        # Ensure there is an admin account with the expected default credentials.
+        desired_username = "kullad_admin"
+        desired_password = "Nandini@704076#"
+
+        admin_user = Admin.query.filter_by(username=desired_username).first()
+        if not admin_user:
+            first_admin = Admin.query.first()
+            if not first_admin:
+                # No admin exists at all — create one.
+                admin = Admin(username=desired_username)
+                admin.set_password(desired_password)
+                db.session.add(admin)
+                db.session.commit()
+            else:
+                # An admin exists but with a different username — update it to the desired defaults.
+                first_admin.username = desired_username
+                first_admin.set_password(desired_password)
+                db.session.commit()
 
 
 # Login
+import re
+
+USERNAME_RE = re.compile(r'^[A-Za-z0-9_]{3,20}$')
+PASSWORD_MIN_LENGTH = 6
+
+
 @app.route('/', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        user = Admin.query.filter_by(username=request.form['username']).first()
-        if user and user.check_password(request.form['password']):
-            login_user(user)
-            return redirect('/dashboard')
-        flash('Invalid credentials', 'danger')
+        # grab and normalise inputs
+        username = request.form.get('username', '').strip()
+        password = request.form.get('password', '')
+
+        # field presence
+        if not username or not password:
+            flash('Username and password are required', 'warning')
+        # enforce format/length policy
+        elif not USERNAME_RE.match(username):
+            flash('Username must be 3–20 characters (letters, numbers or underscore only)', 'warning')
+        elif len(password) < PASSWORD_MIN_LENGTH:
+            flash(f'Password must be at least {PASSWORD_MIN_LENGTH} characters', 'warning')
+        else:
+            user = Admin.query.filter_by(username=username).first()
+            if user and user.check_password(password):
+                login_user(user)
+                return redirect('/dashboard')
+            flash('Invalid credentials', 'danger')
     return render_template('login.html')
 
 

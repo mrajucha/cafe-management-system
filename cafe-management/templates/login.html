@@ -10,11 +10,13 @@
         <h2 class="auth-title">Admin Login</h2>
         <div class="form-group">
             <label>Username</label>
-            <input type="text" name="username" placeholder="Username" required>
+            <input type="text" name="username" placeholder="Username" required
+                   pattern="[A-Za-z0-9_]{3,20}"
+                   title="3‑20 characters; letters, digits or underscore only">
         </div>
         <div class="form-group">
             <label>Password</label>
-            <input type="password" name="password" placeholder="Password" required>
+            <input type="password" name="password" placeholder="Password" required minlength="6">
         </div>
         <button type="submit" class="btn-primary">Login</button>
     </form>

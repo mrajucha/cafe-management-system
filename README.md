@@ -38,7 +38,7 @@ python app.py
 
 Open http://localhost:5000
 
-Default admin credentials: username `admin`, password `admin` (created on first run)
+Default admin credentials: username `kullad_admin`, password `Nandini@704076#` (created on first run)
 
 
 ## Run with Docker (recommended)
@@ -51,7 +51,7 @@ docker-compose up --build
 
 This starts:
 - MySQL database on port 3306
-- Flask app on port 5000
+- Flask app on port 5001
 
 
 ## Notes
